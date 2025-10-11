@@ -178,3 +178,14 @@ test.only('cancelprompt alert', async ({ page }) => {
   // Assert result text
   await expect(page.locator('#result')).toHaveText('You entered: null');
 });
+
+
+test('frames', async ({ page }) => {
+  await page.goto('https://the-internet.herokuapp.com/nested_frames');
+
+  // Select the bottom frame
+  const bottomFrame = page.frameLocator('frame[name="frame-bottom"]');
+
+  // Assert the text inside the bottom frame
+  await expect(bottomFrame.locator('body')).toHaveText('BOTTOM');
+});
